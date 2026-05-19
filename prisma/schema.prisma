@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Sensor {
+  id                 String   @id @default(uuid())
+  tipo               String
+  zona               String
+  lat                Float
+  lng                Float
+  estado             String
+  timestampUltimaDato DateTime
+  lecturas           Lectura[]
+}
+
+model Lectura {
+  id        String   @id @default(uuid())
+  sensorId  String
+  valor     Float
+  unidad    String
+  timestamp DateTime
+  calidad   String
+  sensor    Sensor   @relation(fields: [sensorId], references: [id])
+}
+
+model Zona {
+  id       String   @id @default(uuid())
+  nombre   String
+  tipo     String
+  poligono String
+}
+
+model Usuario {
+  id       String   @id @default(uuid())
+  nombre   String
+  correo   String   @unique
+  rol      String
+}
+
+model Alerta {
+  id          String   @id @default(uuid())
+  sensorId    String
+  descripcion String
+  nivel       String
+  activo      Boolean  @default(true)
+  creadoEn    DateTime @default(now())
+}
+
+model Escenario {
+  id                String   @id @default(uuid())
+  nombre            String
+  tipo              String
+  zonaAfectada      String
+  duracionMinutos   Int
+  severidad        String
+  resultados        String
+  creadoEn          DateTime @default(now())
+}

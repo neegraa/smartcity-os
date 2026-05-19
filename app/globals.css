@@ -1,0 +1,26 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background-color: #030712;
+  color: #f8fafc;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #020617;
+  color: #f8fafc;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.35);
+}
